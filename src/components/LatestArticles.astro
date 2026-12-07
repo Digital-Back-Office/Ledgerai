@@ -1,0 +1,41 @@
+---
+/**
+ * The three newest posts on the home page, plus text links to the blog,
+ * pricing and integrations — crawlable links from the home page body to pages
+ * that were otherwise only reachable through the menu.
+ */
+import SectionHead from "./SectionHead.astro";
+import { getPosts, getSection } from "../lib/content";
+
+const section = await getSection("latest-articles");
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<section id="latest-articles" class="border-t border-rule bg-white">
+  <div class="wrap pt-20 pb-24 lg:pt-28 lg:pb-32">
+    <SectionHead label={section.eyebrow} heading={section.heading!} sub={section.subheading} />
+
+    <div class="anim anim-up cells md:grid-cols-3">
+      {
+        posts.map((post) => (
+          <a
+            href={`/blogs/${post.id}`}
+            class="group flex flex-col p-6 sm:p-7 transition-colors hover:bg-paper"
+          >
+            <p class="text-[0.8125rem] text-mute mb-3">
+              {post.data.category} <span class="fig">/ {post.data.readingTime}</span>
+            </p>
+            <h3 class="h-row group-hover:underline decoration-brand decoration-2 underline-offset-4">
+              {post.data.title}
+            </h3>
+            <p class="text-mute leading-relaxed mt-2.5 line-clamp-3">{post.data.excerpt}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="flex flex-wrap gap-x-8 gap-y-3 mt-8">
+      {section.ctas.map((cta) => <a href={cta.href} class="link">{cta.label}</a>)}
+    </p>
+  </div>
+</section>

@@ -63,6 +63,8 @@ Building an automation stack requires choosing the right software components and
 
 **Integration Tip:** Ensure all tools in your stack support robust APIs. The goal is to create a digital link where data flows between systems automatically, removing the need to export and import CSV files manually.
 
+Related reading: [how the best bookkeeping solutions in 2026 compare](/blogs/best-bookkeeping-solutions-2026), [a faster workflow from PDF to trial balance](/blogs/from-pdf-to-trial-balance-workflow-modern-accountants) and [the hidden cost of manual bank statement processing](/blogs/hidden-cost-manual-bank-statement-processing-uk-firms).
+
 ---
 
 ## 4. Implementing Automation: Step-by-Step

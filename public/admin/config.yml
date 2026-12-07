@@ -688,6 +688,7 @@ collections:
       - {label: Cover Image, name: coverImage, widget: image}
       - {label: Category, name: category, widget: string}
       - {label: Date, name: date, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', Use YYYY-MM-DD], hint: 'ISO date, YYYY-MM-DD'}
+      - {label: Updated, name: updated, widget: string, required: false, pattern: ['^\d{4}-\d{2}-\d{2}$', Use YYYY-MM-DD], hint: 'Only after a real content update. ISO date, YYYY-MM-DD'}
       - {label: Reading Time, name: readingTime, widget: string}
       - {label: Author, name: author, widget: string}
       - label: Seo

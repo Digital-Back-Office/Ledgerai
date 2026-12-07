@@ -25,6 +25,8 @@ Many firms view manually keying in statements, matching transactions, and parsin
 
 In this guide, we break down the direct, indirect, and operational costs of manual bank statement processing and explain how moving to automated extraction can transform your firm's bottom line.
 
+Related reading: [a faster workflow from PDF to trial balance](/blogs/from-pdf-to-trial-balance-workflow-modern-accountants), [the complete guide to bookkeeping automation for UK accounting firms](/blogs/guide-to-bookkeeping-automation-uk-accounting-firms-2026) and [how the best bookkeeping solutions in 2026 compare](/blogs/best-bookkeeping-solutions-2026).
+
 ---
 
 ## 1. Direct Financial Costs: The Hourly Drain

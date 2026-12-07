@@ -367,6 +367,8 @@ First, the strongest use case is not simply having one business account. It is h
 
 For example, Ledger AI's workflow is built around receiving client statements, automatically detecting them, extracting transactions, categorising spending and generating trial balances. ([Ledger AI](/))
 
+Related reading: [a faster workflow from PDF to trial balance](/blogs/from-pdf-to-trial-balance-workflow-modern-accountants) and [the hidden cost of manual bank statement processing](/blogs/hidden-cost-manual-bank-statement-processing-uk-firms).
+
 Consider it if your firm regularly experiences:
 
 * Clients emailing statements manually.

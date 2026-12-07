@@ -41,7 +41,7 @@ const jsonLd = [
   blogPosting(brand, post, entry.id),
   breadcrumbs(brand, [
     { name: "Home", item: "/" },
-    { name: "Blogs", item: "/blogs" },
+    { name: "Blogs", item: "/blogs/" },
     { name: post.title, item: `/blogs/${entry.id}` },
   ]),
 ];
@@ -63,7 +63,7 @@ const jsonLd = [
   <main id="main">
     <article>
       <PageHead
-        trail={[{ name: "Blogs", item: "/blogs" }, { name: post.title }]}
+        trail={[{ name: "Blogs", item: "/blogs/" }, { name: post.title }]}
         label={post.category}
       >
         <Fragment slot="title">{post.title}</Fragment>
@@ -113,7 +113,7 @@ const jsonLd = [
               )
             }
             <a
-              href="/blogs"
+              href="/blogs/"
               class="group inline-flex items-center gap-2 mt-8 text-sm font-medium text-ink"
             >
               <Icon

@@ -4,7 +4,7 @@ links:
   - label: "Pricing"
     href: "/pricing"
   - label: "Blogs"
-    href: "/blogs"
+    href: "/blogs/"
   - label: "Privacy"
     href: "/legal/privacy-policy"
   - label: "Terms"

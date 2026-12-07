@@ -127,6 +127,15 @@ related:
     - label: "AI bookkeeping software for UK firms"
       href: "/ai-in-bookkeeping/start-up-business-accountant"
       description: "See how statement, invoice and trial balance automation fit together in one practice workflow."
+    - label: "The hidden cost of manual bank statement processing"
+      href: "/blogs/hidden-cost-manual-bank-statement-processing-uk-firms"
+      description: "What keying statements by hand costs a UK firm in hours, errors and staff turnover."
+    - label: "Ledger AI pricing and plans"
+      href: "/pricing"
+      description: "Compare the Lite, Standard and Premium plans and what each one includes."
+    - label: "Ledger AI integrations"
+      href: "/integrations"
+      description: "How Ledger AI exports reviewed data into Xero, QuickBooks and Sage."
 
 faqs:
   - question: "Which banks and file formats are supported?"

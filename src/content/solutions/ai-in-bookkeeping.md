@@ -133,6 +133,15 @@ related:
     - label: "trial balance preparation"
       href: "/trial-balance-automation"
       description: "Roll reconciled transactions forward into a trial balance and reporting pack."
+    - label: "Best bookkeeping solutions in 2026"
+      href: "/blogs/best-bookkeeping-solutions-2026"
+      description: "Compare AI-powered software, outsourced services and hybrid options for a UK business."
+    - label: "Ledger AI pricing and plans"
+      href: "/pricing"
+      description: "Compare the Lite, Standard and Premium plans and what each one includes."
+    - label: "Ledger AI integrations"
+      href: "/integrations"
+      description: "How Ledger AI exports reviewed data into Xero, QuickBooks and Sage."
 
 faqs:
   - question: "Do you need an accountant for a startup?"

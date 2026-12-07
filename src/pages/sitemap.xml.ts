@@ -11,22 +11,22 @@ import { getLegalPages, getPosts, getSolutions } from "../lib/content";
  * pages and the service landing pages come from the content collections so a new
  * file can't be orphaned.
  */
-const STATIC_ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
+// lastmod here is the date the page's content last changed; bump it by hand
+// when the page really changes, not on every deploy.
+const STATIC_ROUTES: Array<{ path: string; changefreq: string; priority: string; lastmod?: string }> = [
   { path: "/", changefreq: "daily", priority: "1.0" },
-  { path: "/pricing", changefreq: "monthly", priority: "0.9" },
-  { path: "/integrations", changefreq: "monthly", priority: "0.8" },
-  { path: "/blogs", changefreq: "weekly", priority: "0.8" },
+  { path: "/pricing", changefreq: "monthly", priority: "0.9", lastmod: "2026-10-07" },
+  { path: "/integrations", changefreq: "monthly", priority: "0.8", lastmod: "2026-10-05" },
   { path: "/sitemap", changefreq: "monthly", priority: "0.4" },
 ];
 
 /**
- * No trailing slash, unlike dataflow.zone: this site builds with
- * `format: 'preserve'`, so pages are served as /blogs/foo and BaseLayout emits
- * exactly that as the canonical. A trailing slash here would point Google at a
- * URL that disagrees with the canonical tag on the page it lands on.
+ * Paths are emitted exactly as written, so each must match the canonical tag of
+ * the page it names. Pages are slashless (`format: 'preserve'` serves
+ * /blogs/foo); the blog listing alone is /blogs/, because GitHub Pages
+ * redirects a bare /blogs to the directory.
  */
-const toAbsoluteUrl = (origin: string, routePath: string) =>
-  routePath === "/" ? `${origin}/` : `${origin}${routePath.replace(/\/+$/, "")}`;
+const toAbsoluteUrl = (origin: string, routePath: string) => `${origin}${routePath}`;
 
 const urlRow = (
   origin: string,
@@ -56,9 +56,17 @@ export const GET: APIRoute = async ({ site }) => {
       path: `/blogs/${entry.id}`,
       changefreq: "monthly",
       priority: "0.7",
-      lastmod: entry.data.date,
+      lastmod: entry.data.updated ?? entry.data.date,
     }))
     .sort((a, b) => b.lastmod.localeCompare(a.lastmod));
+
+  // The listing changes whenever its newest post does.
+  const blogIndexRoute = {
+    path: "/blogs/",
+    changefreq: "weekly",
+    priority: "0.8",
+    lastmod: blogRoutes[0]?.lastmod,
+  };
 
   const legalRoutes = legal.map((entry) => ({
     path: `/legal/${entry.id}`,
@@ -67,7 +75,7 @@ export const GET: APIRoute = async ({ site }) => {
     lastmod: entry.data.updated,
   }));
 
-  const xmlRows = [...STATIC_ROUTES, ...solutionRoutes, ...blogRoutes, ...legalRoutes]
+  const xmlRows = [...STATIC_ROUTES, blogIndexRoute, ...solutionRoutes, ...blogRoutes, ...legalRoutes]
     .map((route) => urlRow(origin, route))
     .join("");
 
