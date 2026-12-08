@@ -95,6 +95,15 @@ related:
     - label: "automated bank statement processing"
       href: "/bank-statement-processing"
       description: "Extract, categorise and reconcile the transactions that feed your trial balance."
+    - label: "From PDF to trial balance: a faster workflow"
+      href: "/blogs/from-pdf-to-trial-balance-workflow-modern-accountants"
+      description: "A step-by-step workflow from raw client PDFs to a reconciled trial balance."
+    - label: "Ledger AI pricing and plans"
+      href: "/pricing"
+      description: "Compare the Lite, Standard and Premium plans and what each one includes."
+    - label: "Ledger AI integrations"
+      href: "/integrations"
+      description: "How Ledger AI exports reviewed data into Xero, QuickBooks and Sage."
 
 # Two FAQs from the brief (export formats, entity-type coverage) are held back
 # until product confirms the answers — the brief asks for them to stay out of

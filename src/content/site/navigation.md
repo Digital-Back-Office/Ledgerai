@@ -8,7 +8,7 @@ links:
   - label: "Pricing"
     href: "/pricing"
   - label: "Blogs"
-    href: "/blogs"
+    href: "/blogs/"
 login:
   label: "Login"
   href: "https://la.backoffice.digital/"

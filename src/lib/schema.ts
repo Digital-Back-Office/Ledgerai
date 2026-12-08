@@ -86,6 +86,8 @@ interface Post {
   excerpt: string;
   coverImage: string;
   date: string;
+  /** Set only after a real content update; falls back to `date`. */
+  updated?: string;
   author: string;
   category: string;
   readingTime: string;
@@ -101,7 +103,7 @@ export function blogPosting(brand: Brand, post: Post, slug: string) {
     description: post.excerpt,
     image: absolute(post.coverImage, site),
     datePublished: isoDate(post.date),
-    dateModified: isoDate(post.date),
+    dateModified: isoDate(post.updated ?? post.date),
     articleSection: post.category,
     author: { "@type": "Person", name: authorName(post.author) },
     publisher: {
@@ -128,7 +130,7 @@ export function blogIndex(
     "@type": "Blog",
     name: meta.name,
     description: meta.description,
-    url: `${site}/blogs`,
+    url: `${site}/blogs/`,
     publisher: {
       "@type": "Organization",
       name: brand.name,

@@ -176,6 +176,8 @@ const blog = defineCollection({
     category: z.string(),
     /** ISO date — drives both the displayed date and `datePublished`. */
     date: isoDate,
+    /** Set only after a real content update: drives `dateModified` and sitemap lastmod. */
+    updated: isoDate.optional(),
     readingTime: z.string(),
     author: z.string(),
     seo: z.object({

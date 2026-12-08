@@ -121,6 +121,15 @@ related:
     - label: "trial balance preparation"
       href: "/trial-balance-automation"
       description: "Consolidate categorised transactions into a review-ready trial balance for every client."
+    - label: "Guide to bookkeeping automation for UK accounting firms"
+      href: "/blogs/guide-to-bookkeeping-automation-uk-accounting-firms-2026"
+      description: "How UK firms are automating bookkeeping in 2026, from MTD compliance to client onboarding."
+    - label: "Ledger AI pricing and plans"
+      href: "/pricing"
+      description: "Compare the Lite, Standard and Premium plans and what each one includes."
+    - label: "Ledger AI integrations"
+      href: "/integrations"
+      description: "How Ledger AI exports reviewed data into Xero, QuickBooks and Sage."
 
 # Two FAQs from the brief (accuracy mechanics, supported formats/banks) are held
 # back until product confirms the answers — they'd otherwise ship as

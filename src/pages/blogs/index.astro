@@ -36,7 +36,7 @@ const jsonLd = [
   ),
   breadcrumbs(brand, [
     { name: "Home", item: "/" },
-    { name: "Blogs", item: "/blogs" },
+    { name: "Blogs", item: "/blogs/" },
   ]),
 ];
 ---
@@ -44,7 +44,7 @@ const jsonLd = [
 <BaseLayout
   title={section.pageTitle!}
   description={section.pageDescription}
-  canonical="/blogs"
+  canonical="/blogs/"
   ogTitle={section.pageTitle}
   ogDescription="Explore expert financial guidance, compliance advice, and bookkeeping strategies for UK businesses."
   jsonLd={jsonLd}
