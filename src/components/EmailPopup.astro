@@ -1,8 +1,7 @@
 ---
 import Icon from "./Icon.astro";
-import { getSection, getSite } from "../lib/content";
+import { getSection } from "../lib/content";
 
-const brand = await getSite("brand");
 const section = await getSection("email-popup");
 const { badge, headline, subheading, scarcity, form, trustPoints } = section;
 ---
@@ -77,7 +76,14 @@ const { badge, headline, subheading, scarcity, form, trustPoints } = section;
           data-connection-error={form?.connectionErrorMessage}
           class="space-y-2.5"
         >
-          <input type="hidden" name="access_key" value={brand.formAccessKey} />
+          <input
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"
+          />
           <input type="hidden" name="source" value={form?.source} />
           <label for="popup-email" class="sr-only">{form?.placeholder}</label>
           <input
@@ -115,6 +121,8 @@ const { badge, headline, subheading, scarcity, form, trustPoints } = section;
 </div>
 
 <script>
+  import { submitLead, RATE_LIMIT_MESSAGE, INVALID_MESSAGE } from "../lib/lead";
+
   interface Scarcity {
     totalSpots: number;
     baseSpotsLeft: number;
@@ -278,13 +286,9 @@ const { badge, headline, subheading, scarcity, form, trustPoints } = section;
       errorEl.hidden = true;
 
       try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: new FormData(form),
-        });
-        const data = await response.json();
+        const outcome = await submitLead(form);
 
-        if (data.success) {
+        if (outcome === "ok") {
           localStorage.setItem("ledgerSignedUp", "true");
           submitted = true;
           window.gtag?.("event", "form_submitted", {
@@ -294,7 +298,8 @@ const { badge, headline, subheading, scarcity, form, trustPoints } = section;
           idle.hidden = true;
           success.hidden = false;
         } else {
-          errorEl.textContent = form.dataset.error!;
+          errorEl.textContent =
+            outcome === "rate_limited" ? RATE_LIMIT_MESSAGE : outcome === "invalid" ? INVALID_MESSAGE : form.dataset.error!;
           errorEl.hidden = false;
         }
       } catch {

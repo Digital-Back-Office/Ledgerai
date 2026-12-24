@@ -608,7 +608,6 @@ collections:
           - {label: Default Title, name: defaultTitle, widget: string, required: false}
           - {label: Default Description, name: defaultDescription, widget: text, required: false}
           - {label: Application Description, name: applicationDescription, widget: text, required: false}
-          - {label: Form Access Key, name: formAccessKey, widget: string, required: false}
           - {label: Gtm Id, name: gtmId, widget: string, required: false}
           - {label: Google Ads Id, name: googleAdsId, widget: string, required: false}
           - {label: Booking Conversion Label, name: bookingConversionLabel, widget: string, required: false}

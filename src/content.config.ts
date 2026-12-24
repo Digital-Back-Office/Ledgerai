@@ -40,7 +40,7 @@ const sectionHeader = {
   badge: z.string().optional(),
 };
 
-/** A web3forms-backed email or booking form. */
+/** An email or booking form. It posts to Ledger AI's own server (see src/lib/lead.ts). */
 const form = z.object({
   title: z.string().optional(),
   subtitle: z.string().optional(),
@@ -568,8 +568,6 @@ const site = defineCollection({
     appUrl: z.string().optional(),
     defaultTitle: z.string().optional(),
     defaultDescription: z.string().optional(),
-    /** Posted with every web3forms submission. */
-    formAccessKey: z.string().optional(),
     gtmId: z.string().optional(),
     googleAdsId: z.string().optional(),
     /** send_to value for the booking conversion event. */
